@@ -1,0 +1,45 @@
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fade-in { animation: fadeIn 0.4s ease-out forwards; }
+    
+    .font-arabic { font-family: 'Amiri', serif; }
+    .font-main { font-family: 'Poppins', sans-serif; }
+    
+    body { font-family: 'Poppins', sans-serif; }
+
+    .islamic-pattern {
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23059669' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      color: white;
+    }
+
+    .nav-tab-active {
+      background-color: #e6f4f1;
+      border-bottom: 3px solid #059669;
+      color: #059669 !important;
+    }
+
+    .glass-effect {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+    }
+    
+    .chat-bubble-user { background: #059669; color: white; border-radius: 1.5rem 1.5rem 0 1.5rem; }
+    .chat-bubble-ai { background: #f3f4f6; color: #1f2937; border-radius: 1.5rem 1.5rem 1.5rem 0; border: 1px solid #e5e7eb; }
+    
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f1f1; }
+    ::-webkit-scrollbar-thumb { background: #059669; border-radius: 10px; }
+
+    .status-lulus { background-color: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+    .status-pending { background-color: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+    .status-ulang { background-color: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+  
+
+.teacher-nav-active {
+  background-color: #e6f4f1;
+  border-bottom: 3px solid #059669;
+  color: #059669 !important;
+}

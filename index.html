@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ms" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nur Quran Hub - Portal Digital</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body class="h-full bg-gray-50 islamic-pattern">
+
+  <div id="app" class="h-full overflow-auto">
+    <!-- Skrin Loading -->
+    <div id="loading-screen" class="fixed inset-0 bg-[#059669] flex items-center justify-center z-[200] text-white">
+      <div class="text-center">
+        <div class="text-6xl mb-4 animate-bounce">📖</div>
+        <h1 class="text-2xl font-bold">Nur Quran Hub</h1>
+      </div>
+    </div>
+
+    <!-- Container Utama Log Masuk / Daftar -->
+    <div id="auth-container" class="h-full flex items-center justify-center p-4">
+      
+      <!-- KAD LOG MASUK -->
+      <div id="login-card" class="w-full max-w-md bg-white p-10 rounded-[2.5rem] shadow-2xl border border-gray-100 animate-fade-in">
+        <div class="text-center mb-8">
+          <div class="w-20 h-20 mx-auto mb-4 bg-[#059669] rounded-full flex items-center justify-center text-4xl text-white shadow-lg">🕌</div>
+          <h1 class="text-3xl font-bold text-gray-800 tracking-tight">Nur Quran Hub</h1>
+          <p class="text-gray-500">Selamat datang kembali</p>
+        </div>
+        <div class="space-y-5">
+          <div id="login-error" class="hidden bg-red-50 text-red-600 px-4 py-2 rounded-xl text-sm border border-red-100"></div>
+          <div id="login-success" class="hidden bg-green-50 text-green-600 px-4 py-2 rounded-xl text-sm border border-green-100"></div>
+          
+          <div>
+            <label class="block text-sm font-bold text-gray-700 mb-1 text-left">Nama Pengguna</label>
+            <input type="text" id="login-username" placeholder="pelajar / guru" class="w-full px-5 py-3 rounded-2xl border border-gray-200 focus:ring-2 focus:ring-[#059669] outline-none transition">
+          </div>
+          <div>
+            <div class="flex justify-between mb-1">
+               <label class="block text-sm font-bold text-gray-700">Kata Laluan</label>
+               <button onclick="showView('forgot')" class="text-xs text-[#059669] font-bold hover:underline">Lupa?</button>
+            </div>
+            <div class="relative">
+              <input type="password" id="login-password" value="123" class="w-full px-5 py-3 rounded-2xl border border-gray-200 focus:ring-2 focus:ring-[#059669] outline-none transition pr-12">
+              <button onclick="togglePass('login-password')" class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400">👁️</button>
+            </div>
+          </div>
+          <button onclick="handleLogin()" class="w-full btn-primary font-bold py-4 rounded-2xl shadow-lg transform active:scale-95 transition">🚀 LOG MASUK</button>
+          
+          <div class="text-center pt-2">
+            <p class="text-sm text-gray-500">Belum ada akaun? <button onclick="showView('register')" class="text-[#059669] font-bold hover:underline">Daftar Sekarang</button></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- KAD DAFTAR AKAUN (Preserved) -->
+      <div id="register-card" class="hidden w-full max-w-md bg-white p-10 rounded-[2.5rem] shadow-2xl border border-gray-100 animate-fade-in">
+        <div class="text-center mb-6"><h1 class="text-2xl font-bold text-gray-800">Daftar Akaun</h1></div>
+        <div class="space-y-4">
+          <div id="register-error" class="hidden bg-red-50 text-red-600 px-4 py-2 rounded-xl text-sm border border-red-100"></div>
+          <div><label class="block text-xs font-bold text-gray-700 mb-1 uppercase tracking-wider">Nama Penuh</label><input type="text" id="reg-fullname" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 outline-none"></div>
+          <div><label class="block text-xs font-bold text-gray-700 mb-1 uppercase tracking-wider">Email</label><input type="email" id="reg-email" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 outline-none"></div>
+          <div><label class="block text-xs font-bold text-gray-700 mb-1 uppercase tracking-wider">Nama Pengguna</label><input type="text" id="reg-username" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 outline-none"></div>
+          <div class="grid grid-cols-2 gap-4">
+            <div><label class="block text-xs font-bold text-gray-700 mb-1 uppercase tracking-wider">Kata Laluan</label><input type="password" id="reg-password" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 outline-none"></div>
+            <div><label class="block text-xs font-bold text-gray-700 mb-1 uppercase tracking-wider">Peranan</label><select id="reg-role" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-white outline-none"><option value="student">Pelajar</option><option value="teacher">Guru</option></select></div>
+          </div>
+          <button onclick="handleRegister()" class="w-full btn-primary font-bold py-4 rounded-2xl shadow-lg mt-2 transition active:scale-95">✨ DAFTAR AKAUN</button>
+          <button onclick="showView('login')" class="w-full text-sm text-gray-500 font-bold hover:text-[#059669] transition mt-2">Batal</button>
+        </div>
+      </div>
+
+      <!-- KAD LUPA KATA LALUAN (Preserved) -->
+      <div id="forgot-card" class="hidden w-full max-w-md bg-white p-10 rounded-[2.5rem] shadow-2xl border border-gray-100 animate-fade-in">
+        <div class="text-center mb-8"><div class="w-16 h-16 mx-auto mb-4 bg-amber-100 rounded-full flex items-center justify-center text-3xl text-amber-600">🔑</div><h1 class="text-2xl font-bold text-gray-800">Reset Kata Laluan</h1></div>
+        <div class="space-y-5">
+          <div id="forgot-error" class="hidden bg-red-50 text-red-600 px-4 py-2 rounded-xl text-sm border border-red-100"></div>
+          <div><label class="block text-sm font-bold text-gray-700 mb-1 text-left">Nama Pengguna</label><input type="text" id="forgot-username" placeholder="Masukkan ID anda" class="w-full px-5 py-3 rounded-2xl border border-gray-200 outline-none"></div>
+          <div><label class="block text-sm font-bold text-gray-700 mb-1 text-left">Kata Laluan Baharu</label><input type="password" id="forgot-new-password" class="w-full px-5 py-3 rounded-2xl border border-gray-200 outline-none"></div>
+          <button onclick="handleResetPassword()" class="w-full btn-primary font-bold py-4 rounded-2xl shadow-lg transition active:scale-95">💾 SIMPAN KATA LALUAN</button>
+          <button onclick="showView('login')" class="w-full text-sm text-gray-500 font-bold hover:text-[#059669] transition">Batal</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PORTAL PELAJAR -->
+    <div id="student-dashboard" class="hidden h-full flex flex-col">
+       <header class="bg-[#059669] text-white p-4 px-6 flex justify-between items-center shadow-md">
+         <div class="flex items-center gap-3">
+           <span class="text-2xl">📖</span>
+           <span class="font-bold text-lg">Nur Quran Hub</span>
+         </div>
+         <button onclick="handleLogout()" class="text-sm bg-white/20 px-4 py-2 rounded-xl font-bold transition hover:bg-white/30">🚪 Keluar</button>
+       </header>
+       
+       <nav class="bg-white border-b flex overflow-x-auto shadow-sm sticky top-0 z-50">
+          <button onclick="switchTab('home')" id="nav-home" class="nav-item nav-tab-active px-6 py-4 text-sm font-bold whitespace-nowrap">🏠 Utama</button>
+          <button onclick="switchTab('surah')" id="nav-surah" class="nav-item px-6 py-4 text-sm font-bold whitespace-nowrap">📚 Surah</button>
+          <button onclick="switchTab('tajwid')" id="nav-tajwid" class="nav-item px-6 py-4 text-sm font-bold whitespace-nowrap">🎯 Tajwid</button>
+          <button onclick="switchTab('hafazan')" id="nav-hafazan" class="nav-item px-6 py-4 text-sm font-bold whitespace-nowrap">🎤 Hafazan</button>
+          <button onclick="switchTab('progress')" id="nav-progress" class="nav-item px-6 py-4 text-sm font-bold whitespace-nowrap">📈 Prestasi</button>
+          <button onclick="switchTab('ai-chat')" id="nav-ai-chat" class="nav-item px-6 py-4 text-sm font-bold whitespace-nowrap flex items-center gap-1">✨ Sembang Nur</button>
+       </nav>
+
+       <main class="flex-1 p-6 max-w-4xl mx-auto w-full space-y-8 overflow-y-auto">
+          <!-- Tab Utama -->
+          <div id="tab-home" class="tab-content animate-fade-in space-y-8">
+            <div class="bg-[#10b981] rounded-[2rem] p-10 text-white shadow-xl relative overflow-hidden">
+               <h2 class="text-3xl font-bold mb-2 tracking-tight text-left">Assalamualaikum, <span id="student-name-display">Pelajar</span>! 👋</h2>
+               <p class="opacity-90 text-lg tracking-tight text-left">Jom kita mantapkan bacaan Al-Quran hari ini.</p>
+            </div>
+            
+            <div class="grid grid-cols-3 gap-6">
+               <div class="bg-white p-8 rounded-[2rem] text-center shadow-sm border border-emerald-50 card-hover">
+                 <div id="stat-learned" class="text-4xl font-bold text-emerald-600">0</div>
+                 <div class="text-[10px] text-gray-400 uppercase font-bold tracking-widest mt-2">Surah</div>
+               </div>
+               <div class="bg-white p-8 rounded-[2rem] text-center shadow-sm border border-emerald-50 card-hover">
+                 <div id="stat-lulus" class="text-4xl font-bold text-green-600">0</div>
+                 <div class="text-[10px] text-gray-400 uppercase font-bold tracking-widest mt-2">Lulus</div>
+               </div>
+               <div class="bg-white p-8 rounded-[2rem] text-center shadow-sm border border-emerald-50 card-hover">
+                 <div id="stat-pending" class="text-4xl font-bold text-amber-500">0</div>
+                 <div class="text-[10px] text-gray-400 uppercase font-bold tracking-widest mt-2">Pending</div>
+               </div>
+            </div>
+          </div>
+
+          <!-- Tab Surah -->
+          <div id="tab-surah" class="tab-content hidden animate-fade-in space-y-6 text-left">
+            <h3 class="text-2xl font-bold text-gray-800">📚 Senarai Surah Hafazan</h3>
+            <div id="surah-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </div>
+
+          <!-- ✨ Tab Tajwid (NEW) -->
+          <div id="tab-tajwid" class="tab-content hidden animate-fade-in space-y-6 text-left">
+            <h3 class="text-2xl font-bold text-gray-800">🎯 Pembelajaran Tajwid Asas</h3>
+            <div class="grid grid-cols-1 gap-4">
+              <div class="bg-white p-6 rounded-3xl border border-emerald-50 shadow-sm card-hover">
+                <div class="flex items-center gap-3 mb-4">
+                  <span class="text-3xl">👅</span>
+                  <h4 class="font-bold text-lg">Makhraj Huruf</h4>
+                </div>
+                <p class="text-sm text-gray-600 leading-relaxed italic">Tempat keluarnya huruf-huruf hijaiyyah dari bahagian kerongkong, lidah, bibir, dan hidung.</p>
+              </div>
+              <div class="bg-white p-6 rounded-3xl border border-emerald-50 shadow-sm card-hover">
+                <div class="flex items-center gap-3 mb-4">
+                  <span class="text-3xl">📝</span>
+                  <h4 class="font-bold text-lg">Hukum Nun Sakinah & Tanwin</h4>
+                </div>
+                <ul class="text-sm text-gray-600 space-y-2 font-semibold">
+                  <li class="flex items-center gap-2 text-emerald-700">🟢 Izhar Halqi (Jelas)</li>
+                  <li class="flex items-center gap-2 text-blue-700">🔵 Idgham (Peleburan)</li>
+                  <li class="flex items-center gap-2 text-amber-700">🟠 Ikhfa' (Samar)</li>
+                  <li class="flex items-center gap-2 text-red-700">🔴 Iqlab (Tukaran)</li>
+                </ul>
+              </div>
+              <div class="bg-white p-6 rounded-3xl border border-emerald-50 shadow-sm card-hover">
+                <div class="flex items-center gap-3 mb-4">
+                  <span class="text-3xl">⚖️</span>
+                  <h4 class="font-bold text-lg">Hukum Mad (Panjang)</h4>
+                </div>
+                <p class="text-sm text-gray-600">Memanjangkan suara mengikut kadar harakat yang ditetapkan (2, 4, atau 6 harakat).</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- ✨ Tab Prestasi (NEW/ENHANCED) -->
+          <div id="tab-progress" class="tab-content hidden animate-fade-in space-y-6 text-left">
+            <h3 class="text-2xl font-bold text-gray-800">📈 Prestasi Hafazan Saya</h3>
+            <div class="bg-white rounded-[2rem] p-6 shadow-sm border border-gray-100 overflow-hidden">
+               <h4 class="font-bold text-gray-700 mb-4 uppercase text-xs tracking-widest">Rekod Terperinci</h4>
+               <div id="student-performance-list" class="space-y-4">
+                  <!-- Injected by JS -->
+                  <p class="text-gray-400 italic text-center py-10">Tiada rekod prestasi setakat ini.</p>
+               </div>
+            </div>
+          </div>
+
+          <!-- Tab Hafazan (Recording) -->
+          <div id="tab-hafazan" class="tab-content hidden animate-fade-in space-y-6">
+            <div class="bg-white p-8 rounded-[2.5rem] shadow-xl border border-emerald-50 max-w-xl mx-auto text-left">
+              <label class="block text-sm font-bold text-gray-700 mb-3">Langkah 1: Pilih Surah</label>
+              <select id="hafazan-surah-select" class="w-full p-4 rounded-2xl border-2 border-emerald-50 mb-8 bg-gray-50 outline-none" onchange="resetAiTips()">
+                <option value="">-- Pilih Surah --</option>
+              </select>
+              
+              <div id="ai-tips-container" class="bg-teal-50 p-6 rounded-[1.5rem] mb-8 hidden border border-teal-100">
+                 <h4 class="text-xs font-bold text-teal-700 uppercase tracking-widest mb-2">✨ Tips Memori AI</h4>
+                 <div id="ai-tips-content" class="text-sm text-teal-900 leading-relaxed italic"></div>
+              </div>
+              
+              <button id="generate-tips-btn" onclick="generateAiTips()" class="w-full py-3 text-xs font-bold text-emerald-700 border-2 border-emerald-100 rounded-xl mb-8 hover:bg-emerald-50 transition hidden">✨ Jana Tips Hafazan Pintar</button>
+
+              <label class="block text-sm font-bold text-gray-700 mb-3 text-center">Langkah 2: Rakam Suara Anda</label>
+              <div class="bg-emerald-50 p-10 rounded-[2rem] text-center border-2 border-dashed border-emerald-200">
+                <div id="recording-status" class="mb-4 text-gray-500 italic text-sm">Sedia untuk merakam...</div>
+                <button id="record-btn" onclick="toggleRecording()" class="w-full py-4 rounded-2xl btn-primary font-bold shadow-lg transition active:scale-95">🔴 Mula Rakam</button>
+              </div>
+
+              <div id="audio-preview-container" class="hidden mt-8 text-center">
+                <p class="text-xs font-bold text-gray-400 uppercase mb-3">Dengar Semula:</p>
+                <audio id="preview-audio" controls class="w-full mb-6"></audio>
+                <button onclick="submitHafazan()" class="w-full py-4 rounded-2xl bg-teal-600 text-white font-bold shadow-lg transition hover:bg-teal-700">📤 Hantar untuk Semakan</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab Chat AI (Preserved) -->
+          <div id="tab-ai-chat" class="tab-content hidden animate-fade-in flex flex-col h-[65vh]">
+            <div class="bg-white rounded-[2rem] shadow-lg border border-emerald-50 flex-1 flex flex-col overflow-hidden">
+              <div class="bg-[#059669] p-5 text-white font-bold flex items-center gap-3">
+                <span class="bg-white/20 p-2 rounded-lg">✨</span>
+                <span>Sembang Nur AI</span>
+              </div>
+              <div id="ai-chat-box" class="flex-1 overflow-y-auto p-6 flex flex-col gap-4 text-left">
+                <div class="chat-bubble-ai p-4 text-sm max-w-[85%] shadow-sm">Assalamualaikum! Saya Nur AI. ✨</div>
+              </div>
+              <div class="p-5 bg-gray-50 border-t flex gap-3">
+                <input type="text" id="ai-chat-input" placeholder="Tanya sesuatu..." class="flex-1 p-4 rounded-2xl border border-gray-200 focus:ring-2 focus:ring-emerald-500 outline-none text-sm shadow-sm" onkeypress="if(event.key === 'Enter') sendAiMessage()">
+                <button onclick="sendAiMessage()" id="ai-send-btn" class="bg-[#059669] text-white p-4 rounded-2xl hover:bg-emerald-700 transition">🚀</button>
+              </div>
+            </div>
+          </div>
+       </main>
+    </div>
+
+    <!-- Portal Guru (Preserved) -->
+    <div id="teacher-dashboard" class="hidden h-full flex flex-col">
+       <header class="bg-[#059669] text-white p-4 px-6 flex justify-between items-center shadow-md">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-[#eab308] rounded-lg flex items-center justify-center text-xl overflow-hidden">👩‍🏫</div>
+          <div><h1 class="font-bold text-lg leading-tight text-left">Portal Guru</h1><p class="text-[10px] opacity-90 uppercase font-bold tracking-wider text-left">Nur Quran Hub</p></div>
+        </div>
+        <button onclick="handleLogout()" class="bg-[#2d2d2d]/20 px-4 py-2 rounded-xl text-sm font-bold border border-white/20"><span>📕</span> Keluar</button>
+      </header>
+      <nav class="bg-white border-b flex overflow-x-auto shadow-sm sticky top-0 z-50">
+        <button onclick="switchTeacherTab('overview')" id="tnav-overview" class="teacher-nav-item nav-tab-active px-6 py-4 text-sm font-bold border-r">📊 Gambaran</button>
+        <button onclick="switchTeacherTab('review')" id="tnav-review" class="teacher-nav-item px-6 py-4 text-sm font-bold border-r">📝 Semak Hafazan</button>
+        <button onclick="switchTeacherTab('students')" id="tnav-students" class="teacher-nav-item px-6 py-4 text-sm font-bold border-r">👥 Pelajar</button>
+        <button onclick="switchTeacherTab('reports')" id="tnav-reports" class="teacher-nav-item px-6 py-4 text-sm font-bold">📈 Laporan</button>
+      </nav>
+      <main class="flex-1 p-6 max-w-6xl mx-auto w-full space-y-8 overflow-y-auto">
+        <div id="t-tab-overview" class="teacher-tab-content space-y-8 animate-fade-in text-left">
+          <div class="bg-[#10b981] rounded-[2.5rem] p-10 text-white shadow-xl">
+            <h2 class="text-3xl font-bold mb-2">Selamat Datang, Ustazah! 👋</h2>
+            <p class="text-lg opacity-90">Ada <span id="t-pending-banner-count" class="font-bold">0</span> hafazan baru.</p>
+          </div>
+          <div class="grid grid-cols-4 gap-6">
+            <div class="bg-white p-8 rounded-3xl border border-emerald-50 text-center"><div id="t-stat-students" class="text-4xl font-bold text-emerald-800">0</div><div class="text-xs text-gray-400 font-bold uppercase mt-1">Pelajar</div></div>
+            <div class="bg-white p-8 rounded-3xl border border-emerald-50 text-center font-bold"><div id="t-stat-pending" class="text-4xl font-bold text-amber-500">0</div><div class="text-xs text-gray-400 uppercase mt-1">Pending</div></div>
+            <div class="bg-white p-8 rounded-3xl border border-emerald-50 text-center font-bold"><div id="t-stat-reviewed" class="text-4xl font-bold text-green-600">0</div><div class="text-xs text-gray-400 uppercase mt-1">Disemak</div></div>
+            <div class="bg-white p-8 rounded-3xl border border-emerald-50 text-center font-bold"><div id="t-stat-rate" class="text-4xl font-bold text-teal-600">0%</div><div class="text-xs text-gray-400 uppercase mt-1">Lulus</div></div>
+          </div>
+        </div>
+        <div id="t-tab-review" class="teacher-tab-content hidden animate-fade-in text-left"><div id="t-full-review-list" class="space-y-4"></div></div>
+        <div id="t-tab-students" class="teacher-tab-content hidden animate-fade-in space-y-6"><div id="t-student-list" class="grid grid-cols-1 gap-4"></div></div>
+        <div id="t-tab-reports" class="teacher-tab-content hidden animate-fade-in space-y-8 text-left"><div id="t-report-list" class="space-y-6"></div></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="./assets/app.js"></script>
+</body>
+</html>
